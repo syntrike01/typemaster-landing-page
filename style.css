@@ -1,0 +1,67 @@
+@layer fonts {
+
+    /* barlow-500 - latin */
+    @font-face {
+        font-display: swap;
+        /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+        font-family: 'Barlow';
+        font-style: normal;
+        font-weight: 500;
+        src: url('../fonts/barlow-v13-latin-500.woff2') format('woff2');
+        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+
+    /* barlow-900 - latin */
+    @font-face {
+        font-display: swap;
+        /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+        font-family: 'Barlow';
+        font-style: normal;
+        font-weight: 900;
+        src: url('../fonts/barlow-v13-latin-900.woff2') format('woff2');
+        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+}
+
+@layer global {
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Barlow',Arial, Helvetica, sans-serif;
+
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        margin: 0;
+    }
+
+    button {
+        font-family: inherit;
+    }
+
+}
+
+@layer colors {
+    :root {
+        --orange: hsl(22, 89%, 52%);
+        --orange-lt: ☐ hsl(22, 100%, 69%);
+        --blue: hsl(220, 50%, 17%);
+        --blue-lt: ■ hsl(221, 23%, 58%);
+        --gray-lt: ■ hsl(198, 28%, 93%);
+        --white: ■ hsl(0, 0%, 100%);
+    }
+}
