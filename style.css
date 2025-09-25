@@ -1,67 +1,140 @@
-@layer fonts {
+ /* barlow-500 - latin */
+ @font-face {
+     font-display: swap;
+     /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+     font-family: 'Barlow';
+     font-style: normal;
+     font-weight: 500;
+     src: url('../fonts/barlow-v13-latin-500.woff2') format('woff2');
+     /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
 
-    /* barlow-500 - latin */
-    @font-face {
-        font-display: swap;
-        /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-        font-family: 'Barlow';
-        font-style: normal;
-        font-weight: 500;
-        src: url('../fonts/barlow-v13-latin-500.woff2') format('woff2');
-        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-    }
+ /* barlow-900 - latin */
+ @font-face {
+     font-display: swap;
+     /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+     font-family: 'Barlow';
+     font-style: normal;
+     font-weight: 900;
+     src: url('../fonts/barlow-v13-latin-900.woff2') format('woff2');
+     /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
 
-    /* barlow-900 - latin */
-    @font-face {
-        font-display: swap;
-        /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-        font-family: 'Barlow';
-        font-style: normal;
-        font-weight: 900;
-        src: url('../fonts/barlow-v13-latin-900.woff2') format('woff2');
-        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-    }
-}
+ /* barlow-700 - latin */
+ @font-face {
+     font-display: swap;
+     /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+     font-family: 'Barlow';
+     font-style: normal;
+     font-weight: 700;
+     src: url('../fonts/barlow-v13-latin-700.woff2') format('woff2');
+     /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
 
-@layer global {
 
-    *,
-    *::before,
-    *::after {
-        box-sizing: border-box;
-    }
 
+ :root {
+     --orange: hsl(22, 89%, 52%);
+     --orange-lt: ☐ hsl(22, 100%, 69%);
+     --blue: hsl(220, 50%, 17%);
+     --blue-lite: ■ hsl(221, 23%, 58%);
+     --gray-lite: ■ hsl(198, 28%, 93%);
+     --white: ■ hsl(0, 0%, 100%);
+ }
+
+
+
+ *,
+ *::before,
+ *::after {
+     box-sizing: border-box;
+ }
+
+ body {
+     margin: 0;
+     font-family: 'Barlow', Arial, Helvetica, sans-serif;
+     padding-block: 24px;
+
+ }
+
+ @media (width > 28.125em) {
     body {
-        margin: 0;
-        font-family: 'Barlow',Arial, Helvetica, sans-serif;
-
+        padding-block: 40px;
     }
+ }
 
-    img {
-        max-width: 100%;
-        height: auto;
+  @media (width > 50em) {
+    body {
+        padding-block: 55px;
     }
+ }
 
-    h1,
-    h2,
-    h3,
-    h4 {
-        margin: 0;
+ img {
+     max-width: 100%;
+     height: auto;
+ }
+
+ h1,
+ h2,
+ h3,
+ h4 {
+     margin: 0;
+ }
+
+ button {
+     font-family: inherit;
+ }
+
+
+
+ button:hover {
+     cursor: pointer;
+ }
+
+
+ .button {
+     font-size: 1rem;
+     font-weight: 700;
+     line-height: 1.625;
+     text-transform: uppercase;
+     padding: 16px 26px;
+     border: 0;
+     border-radius: 8px;
+     transition: 150ms ease-in-out;
+     transition-property: background-color, color;
+ }
+
+ .button.blue {
+     /* background-color: var(--gray-lite); */
+     color: var(--blue);
+ }
+
+ .button.blue:hover {
+     background-color: var(--blue);
+     color: white;
+ }
+
+
+ .button.orange {}
+
+
+ .grid-main {
+    display: grid;
+    grid-template-columns: 1fr min(100% - 48px, 50rem) 1fr;
+ }
+
+ @media (width > 28.125em){
+    .grid-main {
+        grid-template-columns: 1fr min(100% - 80px, 50rem) 1fr;
     }
+ }
 
-    button {
-        font-family: inherit;
-    }
+ .grid-content {
+    grid-column: 2 / 3;
+ }
 
-}
-
-@layer colors {
-    :root {
-        --orange: hsl(22, 89%, 52%);
-        --orange-lt: ☐ hsl(22, 100%, 69%);
-        --blue: hsl(220, 50%, 17%);
-        --blue-lt: ■ hsl(221, 23%, 58%);
-        --gray-lt: ■ hsl(198, 28%, 93%);
-        --white: ■ hsl(0, 0%, 100%);
-    }
-}
+ .topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+ }
